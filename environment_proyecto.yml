@@ -1,0 +1,35 @@
+# Proyecto: Detección, Tracking y OCR de Matrículas con YOLOv11
+# Autores: Jesús Santacruz Martín-Delgado y Roberto Tejero Martín
+
+# IMPORTANTE: Este archivo instala PyTorch CPU por defecto.
+# Para usar GPU con CUDA, después de crear el environment ejecuta:
+#   conda activate VC_P4_Proyecto
+#   pip uninstall torch torchvision -y
+#   pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cu130
+#
+# NOTA CRÍTICA: Usar PyTorch 2.9.0+cu130 (NO 2.6.x)
+# PyTorch 2.6.x tiene conflictos binarios con PaddlePaddle-GPU 2.6.2
+
+name: VC_P4_Grupo19
+channels:
+  - defaults
+dependencies:
+  - python=3.11.5
+  - pip=25.2
+  - pip:
+      - numpy==1.26.4
+      - torch==2.9.0
+      - torchvision==0.24.0
+      - opencv-python==4.11.0.86
+      - opencv-contrib-python==4.10.0.84
+      - ultralytics==8.3.225
+      - easyocr==1.7.2
+      - paddleocr==2.8.1
+      - paddlepaddle-gpu==2.6.2
+      - paddlex==3.3.6
+      - protobuf==3.20.2
+      - matplotlib==3.10.7
+      - pillow==12.0.0
+      - pandas==2.3.3
+      - pygments
+

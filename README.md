@@ -125,10 +125,14 @@ Un fotograma del vídeo final de salida (`video_matriculas_censuradas.mp4`), mos
 El proyecto se divide en tres partes principales, ejecutadas en orden.
 
 ### 1. Entrenamiento del Modelo de Matrículas
-1.  **Preparación:** Se carga un dataset (`output_dataset`) en formato YOLO.
+1.  **Preparación:** Se carga un dataset (`dataset_entrenamiento`) en formato YOLO.
 2.  **Configuración:** Se genera un archivo `data.yaml` con las rutas absolutas del dataset.
 3.  **Entrenamiento:** Se entrena un modelo (`yolo11n.pt`) base sobre este dataset durante 50 épocas.
-4.  **Resultado:** Se guarda el modelo entrenado en `runs_matriculas/deteccion_matriculas/weights/best.pt`.
+4.  **Resultado:** Se guarda el modelo entrenado y todos los resultados del entrenamiento en la carpeta `runs_matriculas/deteccion_matriculas/`, incluyendo:
+    * **Modelo entrenado:** `runs_matriculas/deteccion_matriculas/weights/best.pt`
+    * **Métricas de entrenamiento:** Archivos CSV con estadísticas por época
+    * **Gráficas de rendimiento:** Curvas de precisión, recall, pérdida, etc.
+    * **Ejemplos de predicciones:** Imágenes de validación con detecciones
 
 ### 2. Procesamiento y Análisis de Vídeo
 1.  **Carga de Modelos:** Se cargan dos modelos:
